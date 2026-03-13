@@ -3,14 +3,75 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:image" content="https://raw.githubusercontent.com/sojijr/valentine-website/main/public/images/favicon.png">
-    <link rel="icon" href="public/images/favicon.png" type="image/x-icon" />  
-    <title>Happy Valentine's Day</title>
+    <meta
+      name="description"
+      content="A cinematic Valentine page with a handwritten-style letter, starry sky, and a few reasons why love still wins."
+    >
+    <meta property="og:title" content="A Valentine Under the Stars">
+    <meta
+      property="og:description"
+      content="Open the page, read the letter, and keep the sky glowing a little longer."
+    >
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/sojijr/valentine-website/main/public/images/favicon.png"
+    >
+    <link rel="icon" href="public/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    >
+    <title>A Valentine Under the Stars</title>
     <link rel="stylesheet" href="public/style.css">
   </head>
   <body>
-    <canvas id="starfield"></canvas>
-    <button id="valentinesButton">Click Me! ❤</button>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <main class="page-shell">
+      <section class="hero card">
+        <p class="eyebrow">For my favorite person</p>
+        <h1>Some feelings deserve their own sky.</h1>
+        <p class="lead">
+          This page is a small reminder that even the quietest days become memorable
+          when I get to share them with you.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#letter">Open the letter</a>
+          <button class="button button-secondary" id="replayButton" type="button">
+            Replay the sky
+          </button>
+        </div>
+
+        <div class="promise-grid" id="promiseGrid" aria-label="Reasons you matter"></div>
+      </section>
+
+      <section class="letter card" id="letter">
+        <div class="section-heading">
+          <p class="eyebrow">A note worth keeping</p>
+          <h2>Love looks ordinary until you realize how rare it is.</h2>
+        </div>
+
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="signature">
+          <span>With all my heart,</span>
+          <strong>Someone who still chooses you every time</strong>
+        </div>
+      </section>
+
+      <section class="moments card">
+        <div class="section-heading">
+          <p class="eyebrow">A few constants</p>
+          <h2>The reasons I keep falling for you.</h2>
+        </div>
+
+        <div class="moment-list" id="momentList" aria-label="Reasons list"></div>
+      </section>
+    </main>
+
     <script src="script.js"></script>
   </body>
 </html>
